@@ -1,0 +1,685 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "es-ES",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "HP07K\\LOCAL077",
+            "database": "ADMINISTRACIONRH_DBM"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "kind": "SQL",
+          "path": "hp07k\\local077;ADMINISTRACIONRH_DBM",
+          "Username": "karina",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "vw_DimBeneficio",
+        "columns": [
+          {
+            "name": "BeneficioKey",
+            "dataType": "int64",
+            "sourceColumn": "BeneficioKey"
+          },
+          {
+            "name": "NombreBeneficio",
+            "dataType": "string",
+            "sourceColumn": "NombreBeneficio"
+          },
+          {
+            "name": "DescripcionTipoBeneficio",
+            "dataType": "string",
+            "sourceColumn": "DescripcionTipoBeneficio"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimBeneficio = Source{[Schema=\"dbo\",Item=\"vw_DimBeneficio\"]}[Data]",
+                "in",
+                "    dbo_vw_DimBeneficio"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimContrato",
+        "columns": [
+          {
+            "name": "ContratoKey",
+            "dataType": "int64",
+            "sourceColumn": "ContratoKey"
+          },
+          {
+            "name": "FechaInicio",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaInicio"
+          },
+          {
+            "name": "FechaConclusion",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaConclusion"
+          },
+          {
+            "name": "TipoContrato",
+            "dataType": "string",
+            "sourceColumn": "TipoContrato"
+          },
+          {
+            "name": "NombreCargo",
+            "dataType": "string",
+            "sourceColumn": "NombreCargo"
+          },
+          {
+            "name": "NombreJornada",
+            "dataType": "string",
+            "sourceColumn": "NombreJornada"
+          },
+          {
+            "name": "NombreDepartamento",
+            "dataType": "string",
+            "sourceColumn": "NombreDepartamento"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimContrato = Source{[Schema=\"dbo\",Item=\"vw_DimContrato\"]}[Data]",
+                "in",
+                "    dbo_vw_DimContrato"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimDeducciones",
+        "columns": [
+          {
+            "name": "DeduccionKey",
+            "dataType": "int64",
+            "sourceColumn": "DeduccionKey"
+          },
+          {
+            "name": "NombreDeduccion",
+            "dataType": "string",
+            "sourceColumn": "NombreDeduccion"
+          },
+          {
+            "name": "TipoDeducciones",
+            "dataType": "string",
+            "sourceColumn": "TipoDeducciones"
+          },
+          {
+            "name": "Monto",
+            "dataType": "double",
+            "sourceColumn": "Monto"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimDeducciones = Source{[Schema=\"dbo\",Item=\"vw_DimDeducciones\"]}[Data]",
+                "in",
+                "    dbo_vw_DimDeducciones"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Suma de Monto",
+            "expression": "SUM([Monto])"
+          }
+        ]
+      },
+      {
+        "name": "vw_DimEmpleado1",
+        "columns": [
+          {
+            "name": "Empleado1Key",
+            "dataType": "int64",
+            "sourceColumn": "Empleado1Key"
+          },
+          {
+            "name": "PrimerNombre",
+            "dataType": "string",
+            "sourceColumn": "PrimerNombre"
+          },
+          {
+            "name": "SegundoNombre",
+            "dataType": "string",
+            "sourceColumn": "SegundoNombre"
+          },
+          {
+            "name": "PrimerApellido",
+            "dataType": "string",
+            "sourceColumn": "PrimerApellido"
+          },
+          {
+            "name": "SegundoApellido",
+            "dataType": "string",
+            "sourceColumn": "SegundoApellido"
+          },
+          {
+            "name": "NumeroCedula",
+            "dataType": "string",
+            "sourceColumn": "NumeroCedula"
+          },
+          {
+            "name": "NumeroINSS",
+            "dataType": "string",
+            "sourceColumn": "NumeroINSS"
+          },
+          {
+            "name": "Estado",
+            "dataType": "boolean",
+            "sourceColumn": "Estado"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimEmpleado1 = Source{[Schema=\"dbo\",Item=\"vw_DimEmpleado1\"]}[Data]",
+                "in",
+                "    dbo_vw_DimEmpleado1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimEmpleado2",
+        "columns": [
+          {
+            "name": "EmpleadoKey",
+            "dataType": "int64",
+            "sourceColumn": "EmpleadoKey"
+          },
+          {
+            "name": "PrimerNombre",
+            "dataType": "string",
+            "sourceColumn": "PrimerNombre"
+          },
+          {
+            "name": "SegundoNombre",
+            "dataType": "string",
+            "sourceColumn": "SegundoNombre"
+          },
+          {
+            "name": "PrimerApellido",
+            "dataType": "string",
+            "sourceColumn": "PrimerApellido"
+          },
+          {
+            "name": "SegundoApellido",
+            "dataType": "string",
+            "sourceColumn": "SegundoApellido"
+          },
+          {
+            "name": "NumeroCedula",
+            "dataType": "string",
+            "sourceColumn": "NumeroCedula"
+          },
+          {
+            "name": "NumeroINSS",
+            "dataType": "string",
+            "sourceColumn": "NumeroINSS"
+          },
+          {
+            "name": "Estado",
+            "dataType": "boolean",
+            "sourceColumn": "Estado"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimEmpleado2 = Source{[Schema=\"dbo\",Item=\"vw_DimEmpleado2\"]}[Data]",
+                "in",
+                "    dbo_vw_DimEmpleado2"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimTiempo1",
+        "columns": [
+          {
+            "name": "Tiempo1Key",
+            "dataType": "int64",
+            "sourceColumn": "Tiempo1Key"
+          },
+          {
+            "name": "Dia",
+            "dataType": "dateTime",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "Anio",
+            "dataType": "int64",
+            "sourceColumn": "Anio"
+          },
+          {
+            "name": "Semana",
+            "dataType": "int64",
+            "sourceColumn": "Semana"
+          },
+          {
+            "name": "Quisena",
+            "dataType": "int64",
+            "sourceColumn": "Quisena"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Cuatrimestre",
+            "dataType": "int64",
+            "sourceColumn": "Cuatrimestre"
+          },
+          {
+            "name": "Fecha_Inicio",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha_Inicio"
+          },
+          {
+            "name": "Fecha_Fin",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha_Fin"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimTiempo1 = Source{[Schema=\"dbo\",Item=\"vw_DimTiempo1\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTiempo1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimTiempo2",
+        "columns": [
+          {
+            "name": "Tiempo2Key",
+            "dataType": "int64",
+            "sourceColumn": "Tiempo2Key"
+          },
+          {
+            "name": "Dia",
+            "dataType": "dateTime",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "Anio",
+            "dataType": "int64",
+            "sourceColumn": "Anio"
+          },
+          {
+            "name": "Semana",
+            "dataType": "int64",
+            "sourceColumn": "Semana"
+          },
+          {
+            "name": "Quisena",
+            "dataType": "int64",
+            "sourceColumn": "Quisena"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Cuatrimestre",
+            "dataType": "int64",
+            "sourceColumn": "Cuatrimestre"
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimTiempo2 = Source{[Schema=\"dbo\",Item=\"vw_DimTiempo2\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTiempo2"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_FactNomina",
+        "columns": [
+          {
+            "name": "NombreEmpresa",
+            "dataType": "string",
+            "sourceColumn": "NombreEmpresa"
+          },
+          {
+            "name": "FechaPago",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaPago"
+          },
+          {
+            "name": "SalarioBruto",
+            "dataType": "double",
+            "sourceColumn": "SalarioBruto"
+          },
+          {
+            "name": "SalarioNeto",
+            "dataType": "double",
+            "sourceColumn": "SalarioNeto"
+          },
+          {
+            "name": "SalarioBase",
+            "dataType": "double",
+            "sourceColumn": "SalarioBase"
+          },
+          {
+            "name": "TotalBeneficio",
+            "dataType": "double",
+            "sourceColumn": "TotalBeneficio"
+          },
+          {
+            "name": "TotalDeducciones",
+            "dataType": "double",
+            "sourceColumn": "TotalDeducciones"
+          },
+          {
+            "name": "EmpleadoKey",
+            "dataType": "int64",
+            "sourceColumn": "EmpleadoKey"
+          },
+          {
+            "name": "BeneficioKey",
+            "dataType": "int64",
+            "sourceColumn": "BeneficioKey"
+          },
+          {
+            "name": "DeduccionKey",
+            "dataType": "int64",
+            "sourceColumn": "DeduccionKey"
+          },
+          {
+            "name": "ContratoKey",
+            "dataType": "int64",
+            "sourceColumn": "ContratoKey"
+          },
+          {
+            "name": "Tiempo2Key",
+            "dataType": "int64",
+            "sourceColumn": "Tiempo2Key"
+          },
+          {
+            "name": "NominaKeyFact",
+            "dataType": "int64",
+            "sourceColumn": "NominaKeyFact"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_FactNomina = Source{[Schema=\"dbo\",Item=\"vw_FactNomina\"]}[Data]",
+                "in",
+                "    dbo_vw_FactNomina"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_FactPermiso",
+        "columns": [
+          {
+            "name": "PermisoKeyFact",
+            "dataType": "int64",
+            "sourceColumn": "PermisoKeyFact"
+          },
+          {
+            "name": "NombrePermiso",
+            "dataType": "string",
+            "sourceColumn": "NombrePermiso"
+          },
+          {
+            "name": "FechaInicio",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaInicio"
+          },
+          {
+            "name": "FechaFin",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaFin"
+          },
+          {
+            "name": "Cantidad_Dias",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad_Dias"
+          },
+          {
+            "name": "EmpleadoKey",
+            "dataType": "int64",
+            "sourceColumn": "EmpleadoKey"
+          },
+          {
+            "name": "PermisoKey",
+            "dataType": "int64",
+            "sourceColumn": "PermisoKey"
+          },
+          {
+            "name": "FechaInicioKey",
+            "dataType": "int64",
+            "sourceColumn": "FechaInicioKey"
+          },
+          {
+            "name": "FechaFinKey",
+            "dataType": "int64",
+            "sourceColumn": "FechaFinKey"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_FactPermiso = Source{[Schema=\"dbo\",Item=\"vw_FactPermiso\"]}[Data]",
+                "in",
+                "    dbo_vw_FactPermiso"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimTipoPermisos",
+        "columns": [
+          {
+            "name": "Tipo_PermisoKey",
+            "dataType": "int64",
+            "sourceColumn": "Tipo_PermisoKey"
+          },
+          {
+            "name": "Descripcion",
+            "dataType": "string",
+            "sourceColumn": "Descripcion"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/HP07K\\LOCAL077;ADMINISTRACIONRH_DBM\",",
+                "    dbo_vw_DimTipoPermisos = Source{[Schema=\"dbo\",Item=\"vw_DimTipoPermisos\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTipoPermisos"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "a09cea2f-1366-440e-b396-47832f294ae8",
+        "fromTable": "vw_FactNomina",
+        "fromColumn": "EmpleadoKey",
+        "toTable": "vw_DimEmpleado2",
+        "toColumn": "EmpleadoKey"
+      },
+      {
+        "name": "940329ab-2d27-4023-81b3-4ff269b585b3",
+        "fromTable": "vw_FactNomina",
+        "fromColumn": "Tiempo2Key",
+        "toTable": "vw_DimTiempo2",
+        "toColumn": "Tiempo2Key"
+      },
+      {
+        "name": "0cee1468-e336-4dc8-827d-a4f4e14591ce",
+        "fromTable": "vw_FactNomina",
+        "fromColumn": "ContratoKey",
+        "toTable": "vw_DimContrato",
+        "toColumn": "ContratoKey"
+      },
+      {
+        "name": "0a32bcb4-5447-416a-ab41-89d43f6ed2dd",
+        "fromTable": "vw_FactNomina",
+        "fromColumn": "BeneficioKey",
+        "toTable": "vw_DimBeneficio",
+        "toColumn": "BeneficioKey"
+      },
+      {
+        "name": "bd89708b-2b4f-4a82-82be-a0e8321c280a",
+        "fromTable": "vw_FactNomina",
+        "fromColumn": "DeduccionKey",
+        "toTable": "vw_DimDeducciones",
+        "toColumn": "DeduccionKey"
+      },
+      {
+        "name": "61b7fafa-b686-4bae-a1a6-766cd6fbbf6b",
+        "fromTable": "vw_FactPermiso",
+        "fromColumn": "FechaInicioKey",
+        "toTable": "vw_DimTiempo1",
+        "toColumn": "Tiempo1Key"
+      },
+      {
+        "name": "3ded4207-02d5-4a1e-ad1b-0e1555f748e5",
+        "fromTable": "vw_FactPermiso",
+        "fromColumn": "EmpleadoKey",
+        "toTable": "vw_DimEmpleado1",
+        "toColumn": "Empleado1Key"
+      },
+      {
+        "name": "5b57fa3d-0b9d-4ac9-a38d-199f4c4f561c",
+        "fromTable": "vw_FactPermiso",
+        "fromColumn": "FechaFinKey",
+        "toTable": "vw_DimTiempo1",
+        "toColumn": "Tiempo1Key",
+        "isActive": false
+      },
+      {
+        "name": "f1993a9c-f5a4-42df-b1e7-4c0ecfe0b979",
+        "fromTable": "vw_FactPermiso",
+        "fromColumn": "PermisoKey",
+        "toTable": "vw_DimTipoPermisos",
+        "toColumn": "Tipo_PermisoKey"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
